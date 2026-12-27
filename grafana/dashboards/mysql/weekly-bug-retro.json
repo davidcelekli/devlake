@@ -564,7 +564,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  count(distinct i.id)\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n  join boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
+          "rawSql": "select\n  count(distinct i.id)\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n  join boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.created_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
           "refId": "A",
           "select": [
             [
@@ -676,7 +676,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  priority,\n  count(distinct i.id) as 'Issue Number'\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n  join boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)\ngroup by 1",
+          "rawSql": "select\n  priority,\n  count(distinct i.id) as 'Issue Number'\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n  join boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.created_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)\ngroup by 1",
           "refId": "A",
           "select": [
             [
@@ -835,7 +835,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  i.url as 'Url',\n  i.creator_name as 'Creator'\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
+          "rawSql": "select\n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  i.url as 'Url',\n  i.creator_name as 'Creator'\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.created_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.created_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
           "refId": "A",
           "select": [
             [
@@ -944,7 +944,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  count(distinct i.id)\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
+          "rawSql": "select\n  count(distinct i.id)\nfrom\n  issues as i\n  join board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.resolution_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
           "refId": "A",
           "select": [
             [
@@ -1058,7 +1058,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  avg(lead_time_minutes / 1440)\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
+          "rawSql": "select\n  avg(lead_time_minutes / 1440)\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.resolution_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
           "refId": "A",
           "select": [
             [
@@ -1231,7 +1231,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  lead_time_minutes/1440 as 'Lead Time in Days',\n  i.url as 'Url'\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
+          "rawSql": "select\n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  lead_time_minutes/1440 as 'Lead Time in Days',\n  i.url as 'Url'\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.resolution_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)",
           "refId": "A",
           "select": [
             [
@@ -1371,7 +1371,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select\n  concat('#',i.issue_key, ' ', i.title) as issue_key,\n  lead_time_minutes/1440 as lead_time\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date BETWEEN \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND \n    DATE_SUB(FROM_UNIXTIME($__to / 1000), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)\norder by lead_time desc\nlimit 10",
+          "rawSql": "select\n  concat('#',i.issue_key, ' ', i.title) as issue_key,\n  lead_time_minutes/1440 as lead_time\nfrom\n  issues as i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and status = 'DONE'\n  and i.status != 'REJECTED'\n  and b.id in (${board_id})\n  AND i.resolution_date >= DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000))+7 DAY)\n  AND i.resolution_date < DATE_SUB(DATE(FROM_UNIXTIME($__to / 1000)), INTERVAL WEEKDAY(FROM_UNIXTIME($__to / 1000)) DAY)\norder by lead_time desc\nlimit 10",
           "refId": "A",
           "select": [
             [
@@ -1768,7 +1768,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select \n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  priority as 'Priority',\n  severity as 'Severity',\n  (TIMESTAMPDIFF(MINUTE, i.created_date,NOW()))/1440 as 'Queue Time in Days',\n  i.url as 'Url'\nfrom \n  issues i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status NOT IN ('DONE', 'REJECTED')\n  and b.id in (${board_id})\n  and priority in (${priority})\norder by 'Queue Time' desc",
+          "rawSql": "select \n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  priority as 'Priority',\n  severity as 'Severity',\n  (TIMESTAMPDIFF(MINUTE, i.created_date,NOW()))/1440 as 'Queue Time in Days',\n  i.url as 'Url'\nfrom \n  issues i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status NOT IN ('DONE', 'REJECTED')\n  and b.id in (${board_id})\n  and priority in (${priority})\norder by `Queue Time in Days` desc",
           "refId": "A",
           "select": [
             [
@@ -2105,7 +2105,7 @@
           "metricColumn": "none",
           "queryType": "randomWalk",
           "rawQuery": true,
-          "rawSql": "select \n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  priority as 'Priority',\n  severity as 'Severity',\n  (TIMESTAMPDIFF(MINUTE, i.created_date,NOW()))/1440 as 'Queue Time in Days',\n  i.url as 'Url'\nfrom \n  issues i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status NOT IN ('DONE', 'REJECTED')\n  and i.assignee_name = ''\n  and b.id in (${board_id})\norder by 'Queue Time' desc",
+          "rawSql": "select \n  i.issue_key as 'Issue Number',\n  i.title as 'Title',\n  priority as 'Priority',\n  severity as 'Severity',\n  (TIMESTAMPDIFF(MINUTE, i.created_date,NOW()))/1440 as 'Queue Time in Days',\n  i.url as 'Url'\nfrom \n  issues i\n\tjoin board_issues bi on i.id = bi.issue_id\n\tjoin boards b on bi.board_id = b.id\nwhere\n  i.type in (${issue_type})\n  and i.status NOT IN ('DONE', 'REJECTED')\n  and i.assignee_name = ''\n  and b.id in (${board_id})\norder by `Queue Time in Days` desc",
           "refId": "A",
           "select": [
             [
