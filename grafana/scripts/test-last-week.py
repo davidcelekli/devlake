@@ -38,7 +38,7 @@ BUGS = {'C': ('2026-12-14 09:00:00', 3), 'H': ('2026-12-21 09:00:00', 90), 'E': 
         'A': ('2026-12-13 23:59:59', 90), 'F': ('2026-12-20 23:59:59', 5), 'G': ('2026-12-21 00:00:00', 90),
         'B': ('2026-12-14 00:00:00', 1), 'I': ('2026-12-21 10:00:00', 90), 'D': ('2026-12-16 12:00:00', 2),
         'Z': ('2026-11-25 12:00:00', 7)}
-# The end of the selected time range. In all but the last one, last week is December 14 to 20, so B to F.
+# The end of the selected time range. For all of these, last week is December 14 to 20, so B to F.
 ENDS = ['2026-12-21 00:00:00.000', '2026-12-24 08:00:00.000', '2026-12-24 15:00:00.000', '2026-12-27 23:59:59.999']
 EARLIER = '2026-12-02 15:00:00.000'  # last week is November 23 to 29, so only Z
 
